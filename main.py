@@ -21,6 +21,12 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(line + "\n")
+    # Self-verify: re-read what was written and confirm it is exactly
+    # the one line we intended, so a silent write failure can never
+    # pass as a successful entry.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == line + "\n", "entry.txt does not match the intended line"
     print(f"wrote {path} ({len(line)} characters)")
 
 
